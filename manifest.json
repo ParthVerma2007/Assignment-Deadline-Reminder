@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "VOLP Deadline Sync",
+  "version": "1.0.0",
+  "description": "Automatically syncs VIT Pune VOLP assignments to Google Calendar and reminds you before deadlines.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "VOLP Deadline Sync"
+  },
+
+  "options_page": "options/options.html",
+
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "identity",
+    "tabs"
+  ],
+
+  "host_permissions": [
+    "https://learner.volp.in/*",
+    "https://classroom.volp.in/*",
+    "https://www.googleapis.com/*"
+  ],
+
+  "oauth2": {
+    "client_id": "YOUR_GOOGLE_OAUTH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": [
+      "https://www.googleapis.com/auth/calendar"
+    ]
+  },
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+
+  "minimum_chrome_version": "116"
+}

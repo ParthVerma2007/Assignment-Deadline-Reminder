@@ -1,0 +1,159 @@
+/*
+ * popup.css
+ * A calm "study-desk" palette: deep ink navy body, warm amber accent for
+ * deadlines (like a highlighter on a planner), and a soft paper card
+ * surface — distinct from generic blue-and-white extension UIs.
+ */
+
+:root {
+  --ink-900: #0f1720;
+  --ink-800: #16212c;
+  --ink-700: #1e2c39;
+  --paper: #f6f2ea;
+  --paper-dim: #cbd3da;
+  --amber: #e8a33d;
+  --amber-soft: rgba(232, 163, 61, 0.15);
+  --red: #e2472b;
+  --red-soft: rgba(226, 71, 43, 0.15);
+  --green: #4caf7d;
+  --blue: #4f8ef7;
+  --radius: 14px;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  width: 340px;
+  background: var(--ink-900);
+  color: var(--paper);
+}
+
+.app { padding: 16px; }
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; }
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--amber), #c9791f);
+  color: var(--ink-900);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.brand-text h1 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.status-line {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--paper-dim);
+}
+
+.status-line.ok::before { content: '●'; color: var(--green); margin-right: 4px; }
+.status-line.warn::before { content: '●'; color: var(--red); margin-right: 4px; }
+
+.icon-btn {
+  background: var(--ink-700);
+  border: none;
+  color: var(--paper);
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.icon-btn:hover { background: #263644; }
+
+.banner {
+  background: var(--red-soft);
+  border: 1px solid rgba(226, 71, 43, 0.4);
+  color: #ffb3a3;
+  font-size: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.hidden { display: none !important; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat-card {
+  background: var(--ink-800);
+  border-radius: var(--radius);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid var(--ink-700);
+}
+
+.stat-number { font-size: 24px; font-weight: 800; }
+.stat-label { font-size: 11px; color: var(--paper-dim); }
+
+.stat-card.overdue .stat-number { color: var(--red); }
+.stat-card.today .stat-number { color: var(--amber); }
+.stat-card.week .stat-number { color: var(--blue); }
+.stat-card.total .stat-number { color: var(--paper); }
+
+.primary-btn {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  border-radius: 10px;
+  background: var(--amber);
+  color: var(--ink-900);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.primary-btn:hover { background: #f0ac47; }
+.primary-btn:active { transform: scale(0.98); }
+.primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(15, 23, 32, 0.3);
+  border-top-color: var(--ink-900);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.app-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--paper-dim);
+}
+.app-footer a { color: var(--amber); text-decoration: none; }
+.app-footer a:hover { text-decoration: underline; }
